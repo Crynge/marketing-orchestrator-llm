@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.next/
+dist/
+coverage/
+*.pyc
+docs/screenshots/*.png
+!docs/screenshots/.gitkeep
+!docs/screenshots/dashboard-home.png

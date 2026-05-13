@@ -1,0 +1,12 @@
+marketing-automation
+marketing-agents
+llm-agents
+budget-optimization
+omnichannel-marketing
+media-buying
+marketing-operations
+nextjs
+fastapi
+rego
+marketing-analytics
+attribution

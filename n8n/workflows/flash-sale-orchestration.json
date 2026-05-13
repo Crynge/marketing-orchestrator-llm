@@ -1,0 +1,51 @@
+{
+  "name": "Flash Sale Orchestration",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "orchestrator-flash-sale"
+      },
+      "id": "Webhook_Trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 220]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8000/api/command",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"text\": $json.message}"
+      },
+      "id": "Parse_Command",
+      "name": "Parse Command",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [520, 220]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8000/api/reallocate",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.reallocationPayload}}"
+      },
+      "id": "Reallocate_Budget",
+      "name": "Reallocate Budget",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [800, 220]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{"node": "Parse Command", "type": "main", "index": 0}]]
+    },
+    "Parse Command": {
+      "main": [[{"node": "Reallocate Budget", "type": "main", "index": 0}]]
+    }
+  }
+}
